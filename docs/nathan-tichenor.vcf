@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Tichenor;Nathan;;Dr.;
+FN:Dr. Nathan Tichenor
+ORG:Texas A&M University;Aerospace Engineering
+TITLE:Research Associate Professor\, Aerospace Engineering | Chief Research Officer\, Bush Combat Development Complex
+TEL;TYPE=WORK,VOICE:+1-979-317-1303
+EMAIL;TYPE=INTERNET,WORK,PREF:ntichenor@tamu.edu
+EMAIL;TYPE=INTERNET,WORK:ntichenor@tamus.edu
+EMAIL;TYPE=INTERNET:nathan@drntichenor.com
+URL:https://drntichenor.com
+URL:https://www.linkedin.com/in/drntichenor
+NOTE:Texas A&M: ntichenor@tamu.edu. BCDC: ntichenor@tamus.edu. Speaking and media: nathan@drntichenor.com.
+END:VCARD

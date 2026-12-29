@@ -62,7 +62,7 @@ FOOTER = '''<footer class="site-foot">
       <p class="line">Set the standard. Lead to serve.</p>
       <p class="fine">&copy; 2026 Dr. Nathan Tichenor. Views expressed here are my own and do not represent Texas A&amp;M University, The Texas A&amp;M University System or the Bush Combat Development Complex. <span class="draft" style="margin-left:4px">Draft disclaimer</span></p>
     </div>
-    <nav aria-label="Footer"><a href="@@about">About</a><a href="@@speaking">Speaking</a><a href="@@media-kit">Media kit</a><a href="@@contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="@@about">About</a><a href="@@speaking">Speaking</a><a href="@@media-kit">Media kit</a><a href="@@contact">Contact</a><a href="https://www.linkedin.com/in/drntichenor">LinkedIn</a><a href="https://www.instagram.com/drntichenor/">Instagram</a></nav>
   </div>
 </footer>'''
 
@@ -81,7 +81,10 @@ def topnav(current):
 
 
 def page_parts(slug):
-    head, body = (SRC / "pages" / f"{slug}.html").read_text().split("<!--body-->")
+    text = (SRC / "pages" / f"{slug}.html").read_text()
+    # <!--include:name--> pulls in src/partials/name.html, so shared blocks live in one place
+    text = re.sub(r"<!--include:([a-z-]+)-->", lambda m: (SRC / "partials" / f"{m.group(1)}.html").read_text().strip(), text)
+    head, body = text.split("<!--body-->")
     return head.strip(), body.strip()
 
 
@@ -116,11 +119,12 @@ def link(html, mode, rel=""):
     """Turn @@slug link tokens into real links. dist links are relative, so the
     site works both at drntichenor.com and under a test address with a subfolder."""
     def sub(m):
-        slug = m.group(1)
+        slug, anchor = m.group(1), m.group(2) or ""
         if mode == "dist":
-            return f'href="{rel or "./"}"' if slug == "home" else f'href="{rel}{slug}/"'
-        return f'href="#{slug}"'
-    return re.sub(r'href="@@([a-z-]+)"', sub, html)
+            return f'href="{rel or "./"}{anchor}"' if slug == "home" else f'href="{rel}{slug}/{anchor}"'
+        return f'href="#{slug}"'  # the preview uses the hash for the page itself, so in-page anchors are dropped
+    html = html.replace('href="@@vcard"', f'href="{rel}nathan-tichenor.vcf"')  # the contact card file
+    return re.sub(r'href="@@([a-z-]+)(#[a-z-]+)?"', sub, html)
 
 
 def build_dist():
@@ -191,6 +195,21 @@ def build_extras():
 </html>
 '''
     (out / "404.html").write_text(variants(link(html, "dist", "/"), "dist"))
+    vcard = [
+        "BEGIN:VCARD", "VERSION:3.0",
+        "N:Tichenor;Nathan;;Dr.;", "FN:Dr. Nathan Tichenor",
+        "ORG:Texas A&M University;Aerospace Engineering",
+        "TITLE:Research Associate Professor\\, Aerospace Engineering | Chief Research Officer\\, Bush Combat Development Complex",
+        "TEL;TYPE=WORK,VOICE:+1-979-317-1303",
+        "EMAIL;TYPE=INTERNET,WORK,PREF:ntichenor@tamu.edu",
+        "EMAIL;TYPE=INTERNET,WORK:ntichenor@tamus.edu",
+        "EMAIL;TYPE=INTERNET:nathan@drntichenor.com",
+        "URL:https://drntichenor.com",
+        "URL:https://www.linkedin.com/in/drntichenor",
+        "NOTE:Texas A&M: ntichenor@tamu.edu. BCDC: ntichenor@tamus.edu. Speaking and media: nathan@drntichenor.com.",
+        "END:VCARD", "",
+    ]
+    (out / "nathan-tichenor.vcf").write_bytes("\r\n".join(vcard).encode("utf-8"))
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     urls = "".join(f"  <url><loc>{SITE_URL}{'/' if slug == 'home' else '/' + slug + '/'}</loc></url>\n" for slug, *_ in PAGES)
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
