@@ -61,6 +61,7 @@ p:last-child{margin-bottom:0}
 .lede{margin:0 0 32px;max-width:54ch;color:var(--on-navy)}
 .portrait{margin:0;justify-self:end;width:min(100%,400px)}
 .portrait svg{display:block;width:100%;height:auto;aspect-ratio:1342/1000}
+.portrait img{display:block;width:100%;height:auto;border-radius:2px;border-bottom:4px solid var(--orange)}
 .portrait figcaption{margin-top:12px;font-size:13px;text-align:center;color:var(--ice)}
 .pagehead{padding:34px 0 64px}
 .pagehead h1{font-size:clamp(38px,5.6vw,64px);line-height:1;max-width:18ch}
@@ -174,6 +175,8 @@ p:last-child{margin-bottom:0}
 .tile .stage svg{width:100%;height:auto;aspect-ratio:1342/1000}
 .tile .stage.on-white svg{--mark-main:#1B365D}
 .tile .stage.ph svg{--ph-fill:rgba(27,54,93,.07);--ph-stroke:var(--ice);--ph-core:rgba(27,54,93,.86);--ph-figure:rgba(169,190,214,.5)}
+.tile .stage.photo{padding:0;aspect-ratio:1/1;overflow:hidden}
+.tile .stage.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .tile figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft)}
 .tile figcaption strong{display:block;color:var(--ink);font-family:var(--display);font-size:18px}
 .swatch{aspect-ratio:auto;height:96px;border-radius:2px;border:1px solid var(--rule)}

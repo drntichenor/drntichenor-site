@@ -124,6 +124,7 @@ def link(html, mode, rel=""):
             return f'href="{rel or "./"}{anchor}"' if slug == "home" else f'href="{rel}{slug}/{anchor}"'
         return f'href="#{slug}"'  # the preview uses the hash for the page itself, so in-page anchors are dropped
     html = html.replace('href="@@vcard"', f'href="{rel}nathan-tichenor.vcf"')  # the contact card file
+    html = html.replace("@@a/", f"{rel}assets/" if mode == "dist" else "assets/")  # photos in src/assets
     return re.sub(r'href="@@([a-z-]+)(#[a-z-]+)?"', sub, html)
 
 
@@ -134,6 +135,7 @@ def build_dist():
     (out / "js").mkdir()
     shutil.copy(SRC / "site.css", out / "css" / "site.css")
     shutil.copy(SRC / "site.js", out / "js" / "site.js")
+    shutil.copytree(SRC / "assets", out / "assets")
     (out / "favicon.svg").write_text(FAVICON)
     (out / ".nojekyll").write_text("")
     (out / "CNAME").write_text("drntichenor.com\n")  # tells GitHub Pages the custom domain
@@ -240,6 +242,7 @@ def build_preview():
     (out / "js").mkdir()
     shutil.copy(SRC / "site.css", out / "css" / "site.css")
     shutil.copy(SRC / "site.js", out / "js" / "site.js")
+    shutil.copytree(SRC / "assets", out / "assets")
     views = []
     for i, (slug, _, _, _) in enumerate(PAGES):
         hidden = "" if i == 0 else " hidden"
