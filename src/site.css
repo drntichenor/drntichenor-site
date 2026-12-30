@@ -175,6 +175,15 @@ p:last-child{margin-bottom:0}
 .tile .stage svg{width:100%;height:auto;aspect-ratio:1342/1000}
 .tile .stage.on-white svg{--mark-main:#1B365D}
 .tile .stage.ph svg{--ph-fill:rgba(27,54,93,.07);--ph-stroke:var(--ice);--ph-core:rgba(27,54,93,.86);--ph-figure:rgba(169,190,214,.5)}
+.photo-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.photo-grid figure{position:relative;margin:0;overflow:hidden;min-height:0}
+.photo-grid .main{grid-row:1/3;aspect-ratio:3/2}
+.photo-grid img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){
+  .photo-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
+  .photo-grid figure{aspect-ratio:3/2}
+  .photo-grid .main{grid-column:1/3;grid-row:auto}
+}
 .tile .stage.photo{padding:0;aspect-ratio:1/1;overflow:hidden}
 .tile .stage.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .tile figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft)}
